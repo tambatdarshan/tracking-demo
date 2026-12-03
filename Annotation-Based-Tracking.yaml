@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-worker
+  labels:
+    app: billing-worker
+  annotations:
+    # Git & CI/CD build provenance
+    ci.example.com/git-commit: "a1b2c3d4e5f67890"
+    ci.example.com/git-repo: "https://github.com/org/billing-worker"
+    ci.example.com/pipeline-url: "https://ci.example.com/builds/4821"
+    ci.example.com/deployed-by: "deploy-bot@example.com"
+    # Operational & observability metadata
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "9090"
+    oncall.example.com/runbook: "https://wiki.example.com/runbooks/billing"
+    kubernetes.io/change-cause: "Update worker image to v2.4.1 for memory leak fix"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: billing-worker
+  template:
+    metadata:
+      labels:
+        app: billing-worker
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9090"
+    spec:
+      containers:
+      - name: worker
+        image: nginx:1.27-alpine
