@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-service-v1
+  labels:
+    app: payment-service
+    tier: backend
+    environment: staging
+    team: checkout-squad
+    release-track: canary
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payment-service
+      release-track: canary
+  template:
+    metadata:
+      labels:
+        app: payment-service
+        tier: backend
+        environment: staging
+        team: checkout-squad
+        release-track: canary
+    spec:
+      containers:
+      - name: payment-api
+        image: nginx:1.27-alpine
+        ports:
+        - containerPort: 80
